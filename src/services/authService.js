@@ -1,0 +1,29 @@
+import axios from 'axios';
+
+const API_URL = '/api/auth';
+
+const authService = {
+  login: async (email, password) => {
+    const response = await axios.post(`${API_URL}/login`, { email, password });
+    return response.data;
+  },
+  
+  register: async (userData) => {
+    const response = await axios.post(`${API_URL}/register`, userData);
+    return response.data;
+  },
+  
+  getCurrentUser: async () => {
+    const token = localStorage.getItem('token');
+    if (!token) return null;
+    
+    const config = {
+      headers: { Authorization: `Bearer ${token}` }
+    };
+    
+    const response = await axios.get(`${API_URL}/me`, config);
+    return response.data;
+  },
+};
+
+export default authService;
